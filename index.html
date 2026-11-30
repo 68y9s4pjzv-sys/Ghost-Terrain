@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#161a33" />
+    <meta name="description" content="One course a day. Every death becomes terrain for the next player." />
+    <title>Ghost Terrain</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='6' width='24' height='22' rx='7' fill='%23dfe4ff'/%3E%3Cpath d='M10 13l4 4M14 13l-4 4M18 13l4 4M22 13l-4 4' stroke='%232a2f55' stroke-width='2'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="stage"></div>
+
+    <section id="title" class="panel" hidden>
+      <h1>Ghost Terrain</h1>
+      <p class="tagline">One course a day. Every death becomes terrain for whoever comes next.</p>
+      <p class="course"><span id="course-date"></span> · <strong id="course-name"></strong></p>
+      <label class="nick">
+        <span>Nickname</span>
+        <input id="nick" maxlength="16" autocomplete="nickname" placeholder="Anon" />
+      </label>
+      <button id="play" class="primary">Play</button>
+      <p id="title-stats" class="muted"></p>
+      <p class="controls muted">
+        <span class="desktop-only">Move: arrows or A/D · Jump: space, up or W (hold to jump higher) · Jump into a wall, then jump again to wall-jump</span>
+        <span class="touch-only">Left and right buttons to move, the big button to jump. Hold it to jump higher.</span>
+      </p>
+      <p class="muted small">Early version: ghosts are saved on this device only. <a href="#" id="clear">Clear today's ghosts</a></p>
+    </section>
+
+    <div id="hud" hidden>
+      <div class="hud-item"><span class="label">Time</span><span id="hud-time">0:00.00</span></div>
+      <div class="hud-item"><span class="label">Deaths</span><span id="hud-deaths">0</span></div>
+      <div class="hud-item"><span class="label">Ghosts left</span><span id="hud-ghosts">10/10</span></div>
+    </div>
+
+    <section id="pose" hidden>
+      <h2>Pick your death pose</h2>
+      <div id="pose-list"></div>
+      <div class="timer"><div id="pose-timer"></div></div>
+      <p id="pose-note" class="muted"></p>
+    </section>
+
+    <section id="finish" class="panel" hidden>
+      <h1>You made it!</h1>
+      <div class="fin-stats">
+        <div><span class="big" id="fin-time"></span><span class="label">time</span></div>
+        <div><span class="big" id="fin-deaths"></span><span class="label">deaths</span></div>
+        <div><span class="big" id="fin-ghosts"></span><span class="label">ghosts placed today</span></div>
+      </div>
+      <p id="fin-best"></p>
+      <p class="muted small">Coming soon: numbered finisher badges for the first 100 each day, and a share card.</p>
+      <button id="again" class="primary">Run again</button>
+    </section>
+
+    <div id="toast"></div>
+
+    <div id="touch" hidden>
+      <div class="pad-left">
+        <button id="t-left" aria-label="Left">◀</button>
+        <button id="t-right" aria-label="Right">▶</button>
+      </div>
+      <button id="t-jump" aria-label="Jump">▲</button>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
