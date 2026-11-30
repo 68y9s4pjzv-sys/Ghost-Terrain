@@ -1,0 +1,371 @@
+:root {
+  --bg: #161a33;
+  --panel: rgba(22, 26, 51, 0.88);
+  --ink: #eef0ff;
+  --muted: #9aa1d4;
+  --accent: #44e0d0;
+  --gold: #ffd166;
+  --edge: rgba(138, 147, 201, 0.35);
+  font-family: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stage canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.panel {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 28px 24px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  user-select: text;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 34px;
+  letter-spacing: 0.5px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.tagline {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.course {
+  margin: 0 0 18px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 13px;
+}
+
+a {
+  color: var(--accent);
+}
+
+.nick {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.nick input {
+  width: 180px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+
+button.primary {
+  font: inherit;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 12px 36px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #0c2026;
+  cursor: pointer;
+}
+
+button.primary:hover {
+  filter: brightness(1.08);
+}
+
+.controls {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 18px;
+}
+
+.touch-only {
+  display: none;
+}
+
+body.is-touch .touch-only {
+  display: inline;
+}
+
+body.is-touch .desktop-only {
+  display: none;
+}
+
+/* HUD */
+#hud {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 16px;
+  right: 16px;
+  display: flex;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 12px;
+  background: rgba(11, 13, 28, 0.55);
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.hud-item .label,
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.hud-item:last-child {
+  margin-left: auto;
+}
+
+/* Pose picker */
+#pose {
+  position: fixed;
+  left: 50%;
+  top: calc(max(12px, env(safe-area-inset-top)) + 64px);
+  transform: translateX(-50%);
+  width: min(520px, calc(100vw - 32px));
+  padding: 16px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+}
+
+#pose-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.pose-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pose-btn.selected {
+  border-color: var(--gold);
+  background: rgba(255, 209, 102, 0.12);
+}
+
+.pose-btn .key {
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+body.is-touch .pose-btn .key {
+  display: none;
+}
+
+.pose-icon {
+  display: block;
+  height: 34px;
+  width: 44px;
+  position: relative;
+}
+
+.pose-icon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #dfe4ff;
+}
+
+.pose-plank::after {
+  width: 42px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.pose-ball::after {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.pose-star::after {
+  width: 30px;
+  height: 30px;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.pose-ladder::after {
+  width: 10px;
+  height: 34px;
+  border-radius: 3px;
+}
+
+.timer {
+  margin: 12px 0 8px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#pose-timer {
+  height: 100%;
+  background: var(--gold);
+  transform-origin: left;
+}
+
+#pose-note {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Finish */
+.fin-stats {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 18px 0 8px;
+}
+
+.fin-stats > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.big {
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+#fin-best {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translate(-50%, -10px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(110, 231, 160, 0.9);
+  color: #0b2416;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Touch controls */
+#touch {
+  display: none;
+}
+
+body.is-touch #touch:not([hidden]) {
+  display: block;
+}
+
+#touch button {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: 76px;
+  height: 76px;
+  font-size: 26px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  touch-action: none;
+}
+
+#touch button.down {
+  background: rgba(68, 224, 208, 0.35);
+}
+
+#t-left {
+  left: 20px;
+}
+
+#t-right {
+  left: 108px;
+}
+
+#t-jump {
+  right: 24px;
+  width: 96px !important;
+  height: 96px !important;
+}
